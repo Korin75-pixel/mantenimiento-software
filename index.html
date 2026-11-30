@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Audivag: repuestos automotrices y asesoría para encontrar la referencia adecuada.">
+  <title>Audivag | Repuestos automotrices</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#inicio" aria-label="Audivag, inicio"><span class="brand-mark">A</span><span>AUDI<span class="brand-accent">VAG</span><small>REPUESTOS AUTOMOTRICES</small></span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
+    <nav class="main-nav" id="mainNav" aria-label="Navegación principal">
+      <a href="#inicio">Inicio</a><a href="#catalogo">Catálogo</a><a href="#nosotros">Nosotros</a><a href="#contacto" class="nav-cta">Contáctanos <span>↗</span></a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero-content">
+        <p class="eyebrow"><span></span> REPUESTOS PARA TU CAMINO</p>
+        <h1>Encuentra el repuesto.<br><em>Continúa tu camino.</em></h1>
+        <p class="hero-copy">Soluciones en repuestos automotrices y orientación para encontrar la referencia que tu vehículo necesita.</p>
+        <div class="hero-actions"><a class="button button-yellow" href="#catalogo">Explorar catálogo <span>→</span></a><a class="text-link" href="#nosotros">Conoce Audivag <span>↗</span></a></div>
+        <div class="hero-note"><span class="note-line"></span><span>Tu aliado en repuestos automotrices</span></div>
+      </div>
+      <div class="hero-visual" aria-label="Ilustración decorativa de un automóvil">
+        <div class="visual-circle"></div><div class="visual-tag tag-top">CALIDAD <b>+</b></div>
+        <svg class="car-art" viewBox="0 0 620 300" role="img" aria-label="Silueta estilizada de un automóvil"><path d="M78 192l24-55c8-19 25-31 47-35l89-17 69-55c16-13 34-19 54-19h83c27 0 48 13 62 34l39 60 34 16c19 9 29 25 29 46v34H78z" fill="#f5f5f2"/><path d="M256 91l63-50c11-9 25-14 40-14h82c20 0 36 9 48 26l30 45z" fill="#252729"/><path d="M105 150h452l28 24H91z" fill="#d5d5d0"/><path d="M79 196h560v41H79z" fill="#f7b900"/><circle cx="190" cy="237" r="48" fill="#17191b"/><circle cx="190" cy="237" r="25" fill="#d9d9d5"/><circle cx="190" cy="237" r="10" fill="#777a7b"/><circle cx="506" cy="237" r="48" fill="#17191b"/><circle cx="506" cy="237" r="25" fill="#d9d9d5"/><circle cx="506" cy="237" r="10" fill="#777a7b"/><path d="M115 167h49l-10 18h-48zM563 166h35l18 19h-49z" fill="#f7b900"/><path d="M294 93h234" stroke="#f7b900" stroke-width="5"/></svg>
+        <div class="visual-tag tag-bottom">AUDIVAG <b>•</b> AUTOMOTRIZ</div>
+      </div>
+    </section>
+
+    <section class="quick-info" aria-label="Características del servicio">
+      <div><span class="quick-number">01</span><div><strong>Asesoría</strong><p>Te orientamos en tu búsqueda</p></div></div>
+      <div><span class="quick-number">02</span><div><strong>Variedad</strong><p>Opciones para diferentes necesidades</p></div></div>
+      <div><span class="quick-number">03</span><div><strong>Atención</strong><p>Comunicación clara y cercana</p></div></div>
+    </section>
+
+    <section class="section catalog-section" id="catalogo">
+      <div class="section-heading"><div><p class="eyebrow">NUESTRO CATÁLOGO</p><h2>Repuestos destacados</h2></div><p class="section-description">Explora algunas categorías de repuestos. Los productos mostrados son ejemplos ilustrativos.</p></div>
+      <div class="filters" role="group" aria-label="Filtrar productos">
+        <button class="filter-button active" data-filter="todos">Todos</button><button class="filter-button" data-filter="motor">Motor</button><button class="filter-button" data-filter="frenos">Frenos</button><button class="filter-button" data-filter="suspension">Suspensión</button>
+      </div>
+      <div class="product-grid" id="productGrid" aria-live="polite"></div>
+      <p class="catalog-disclaimer">Catálogo demostrativo para fines académicos. Consulta disponibilidad y compatibilidad antes de realizar una compra.</p>
+    </section>
+
+    <section class="about-section" id="nosotros">
+      <div class="about-graphic"><div class="about-square"><span>A</span><small>PARTS<br> & SERVICE</small></div><div class="about-stamp">AUDIVAG<br><b>REpuestos</b></div></div>
+      <div class="about-content"><p class="eyebrow">SOBRE AUDIVAG</p><h2>Más que repuestos,<br><em>soluciones para avanzar.</em></h2><p>En Audivag nos enfocamos en facilitar la búsqueda de repuestos automotrices, ofreciendo información clara y acompañamiento para identificar la opción adecuada para cada necesidad.</p><p>Este sitio presenta nuestra información corporativa y una muestra de categorías de productos.</p><a class="button button-dark" href="#contacto">Hablemos <span>→</span></a></div>
+    </section>
+
+    <section class="contact-section" id="contacto"><div><p class="eyebrow">¿BUSCAS UNA REFERENCIA?</p><h2>Estamos para ayudarte<br><em>a encontrarla.</em></h2></div><div class="contact-right"><p>Cuéntanos qué repuesto necesitas y comparte, si la tienes, la marca, modelo y año de tu vehículo.</p><a class="button button-yellow" href="mailto:contacto@audivag.com">Escríbenos <span>↗</span></a><small>Reemplaza este correo por el correo oficial antes de publicar.</small></div></section>
+  </main>
+
+  <footer class="site-footer"><a class="brand footer-brand" href="#inicio"><span class="brand-mark">A</span><span>AUDI<span class="brand-accent">VAG</span><small>REPUESTOS AUTOMOTRICES</small></span></a><p>Repuestos para tu camino.</p><span class="copyright">© <span id="year"></span> Audivag. Sitio académico demostrativo.</span></footer>
+  <script src="script.js"></script>
+</body>
+</html>
