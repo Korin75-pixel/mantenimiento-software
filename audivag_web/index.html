@@ -11,15 +11,16 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
   <header class="site-header">
     <a class="brand" href="#inicio" aria-label="Audivag, inicio"><span class="brand-mark">A</span><span>AUDI<span class="brand-accent">VAG</span><small>REPUESTOS AUTOMOTRICES</small></span></a>
-    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
+    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="mainNav" type="button">☰</button>
     <nav class="main-nav" id="mainNav" aria-label="Navegación principal">
       <a href="#inicio">Inicio</a><a href="#catalogo">Catálogo</a><a href="#nosotros">Nosotros</a><a href="#contacto" class="nav-cta">Contáctanos <span>↗</span></a>
     </nav>
   </header>
 
-  <main>
+  <main id="contenido">
     <section class="hero" id="inicio">
       <div class="hero-content">
         <p class="eyebrow"><span></span> REPUESTOS PARA TU CAMINO</p>
@@ -44,14 +45,14 @@
     <section class="section catalog-section" id="catalogo">
       <div class="section-heading"><div><p class="eyebrow">NUESTRO CATÁLOGO</p><h2>Repuestos destacados</h2></div><p class="section-description">Explora algunas categorías de repuestos. Los productos mostrados son ejemplos ilustrativos.</p></div>
       <div class="filters" role="group" aria-label="Filtrar productos">
-        <button class="filter-button active" data-filter="todos">Todos</button><button class="filter-button" data-filter="motor">Motor</button><button class="filter-button" data-filter="frenos">Frenos</button><button class="filter-button" data-filter="suspension">Suspensión</button>
+        <button class="filter-button active" data-filter="todos" aria-pressed="true" type="button">Todos</button><button class="filter-button" data-filter="motor" aria-pressed="false" type="button">Motor</button><button class="filter-button" data-filter="frenos" aria-pressed="false" type="button">Frenos</button><button class="filter-button" data-filter="suspension" aria-pressed="false" type="button">Suspensión</button>
       </div>
       <div class="product-grid" id="productGrid" aria-live="polite"></div>
       <p class="catalog-disclaimer">Catálogo demostrativo para fines académicos. Consulta disponibilidad y compatibilidad antes de realizar una compra.</p>
     </section>
 
     <section class="about-section" id="nosotros">
-      <div class="about-graphic"><div class="about-square"><span>A</span><small>PARTS<br> & SERVICE</small></div><div class="about-stamp">AUDIVAG<br><b>REpuestos</b></div></div>
+      <div class="about-graphic"><div class="about-square"><span>A</span><small>PARTS<br> & SERVICE</small></div><div class="about-stamp">AUDIVAG<br><b>Repuestos</b></div></div>
       <div class="about-content"><p class="eyebrow">SOBRE AUDIVAG</p><h2>Más que repuestos,<br><em>soluciones para avanzar.</em></h2><p>En Audivag nos enfocamos en facilitar la búsqueda de repuestos automotrices, ofreciendo información clara y acompañamiento para identificar la opción adecuada para cada necesidad.</p><p>Este sitio presenta nuestra información corporativa y una muestra de categorías de productos.</p><a class="button button-dark" href="#contacto">Hablemos <span>→</span></a></div>
     </section>
 

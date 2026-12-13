@@ -1,4 +1,4 @@
-// Datos de ejemplo: cambia nombres y categorías por referencias autorizadas.
+// Datos ilustrativos: sustituir por referencias autorizadas antes de usar el catálogo comercial.
 const products = [
   {name:'Filtro de aceite',category:'motor',label:'MOTOR',description:'Elemento de mantenimiento periódico.',icon:'filter'},
   {name:'Pastillas de freno',category:'frenos',label:'FRENOS',description:'Componente del sistema de frenado.',icon:'brake'},
@@ -12,8 +12,9 @@ const products = [
 
 const productGrid = document.querySelector('#productGrid');
 const filterButtons = document.querySelectorAll('.filter-button');
+const menuToggle = document.querySelector('#menuToggle');
+const mainNav = document.querySelector('#mainNav');
 
-// Devuelve una ilustración SVG sencilla según el tipo de repuesto.
 function productIllustration(type) {
   const shapes = {
     filter: '<rect x="38" y="25" width="64" height="105" rx="12"/><path d="M45 40h50M45 52h50M45 64h50M45 76h50M45 88h50M45 100h50"/>',
@@ -29,10 +30,8 @@ function productIllustration(type) {
 }
 
 function renderProducts(category = 'todos') {
-  const visibleProducts = category === 'todos'
-    ? products
-    : products.filter(product => product.category === category);
-
+  if (!productGrid) return;
+  const visibleProducts = category === 'todos' ? products : products.filter(product => product.category === category);
   productGrid.innerHTML = visibleProducts.map(product => `
     <article class="product-card">
       <div class="product-image">
@@ -49,27 +48,40 @@ function renderProducts(category = 'todos') {
 
 filterButtons.forEach(button => {
   button.addEventListener('click', () => {
-    filterButtons.forEach(item => item.classList.remove('active'));
-    button.classList.add('active');
-    renderProducts(button.dataset.filter);
+    filterButtons.forEach(item => {
+      const selected = item === button;
+      item.classList.toggle('active', selected);
+      item.setAttribute('aria-pressed', String(selected));
+    });
+    renderProducts(button.dataset.filter || 'todos');
   });
 });
 
-const menuToggle = document.querySelector('#menuToggle');
-const mainNav = document.querySelector('#mainNav');
-menuToggle.addEventListener('click', () => {
-  const isOpen = mainNav.classList.toggle('open');
-  menuToggle.setAttribute('aria-expanded', String(isOpen));
-  menuToggle.setAttribute('aria-label', isOpen ? 'Cerrar menú' : 'Abrir menú');
-});
+function setMenuOpen(open) {
+  if (!menuToggle || !mainNav) return;
+  mainNav.classList.toggle('open', open);
+  menuToggle.setAttribute('aria-expanded', String(open));
+  menuToggle.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+}
 
-mainNav.querySelectorAll('a').forEach(link => {
-  link.addEventListener('click', () => {
-    mainNav.classList.remove('open');
-    menuToggle.setAttribute('aria-expanded', 'false');
-    menuToggle.setAttribute('aria-label', 'Abrir menú');
+if (menuToggle && mainNav) {
+  menuToggle.addEventListener('click', () => {
+    setMenuOpen(menuToggle.getAttribute('aria-expanded') !== 'true');
   });
-});
+  mainNav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => setMenuOpen(false)));
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && mainNav.classList.contains('open')) {
+      setMenuOpen(false);
+      menuToggle.focus();
+    }
+  });
+  document.addEventListener('click', event => {
+    if (mainNav.classList.contains('open') && !mainNav.contains(event.target) && !menuToggle.contains(event.target)) {
+      setMenuOpen(false);
+    }
+  });
+}
 
-document.querySelector('#year').textContent = new Date().getFullYear();
+const yearElement = document.querySelector('#year');
+if (yearElement) yearElement.textContent = new Date().getFullYear();
 renderProducts();
