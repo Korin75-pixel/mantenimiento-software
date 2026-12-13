@@ -1,2 +1,2 @@
 # mantenimiento-software
-Proyecto académico de mantenimiento de software
+Dise►o mantenimiento de software
