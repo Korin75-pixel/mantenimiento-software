@@ -28,12 +28,9 @@ function productIllustration(type) {
   return `<svg viewBox="0 0 140 140" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${shapes[type] || shapes.gear}</svg>`;
 }
 
-function renderProducts(category = 'todos') {
-  const visibleProducts = category === 'todos'
-    ? products
-    : products.filter(product => product.category === category);
-
-  productGrid.innerHTML = visibleProducts.map(product => `
+// Construye el marcado de una tarjeta individual del catálogo.
+function renderProductCard(product) {
+  return `
     <article class="product-card">
       <div class="product-image">
         <span class="product-category">${product.label}</span>
@@ -44,7 +41,16 @@ function renderProducts(category = 'todos') {
         <p>${product.description}</p>
         <div class="product-bottom"><span>Consultar referencia</span><a href="#contacto" aria-label="Consultar ${product.name}">↗</a></div>
       </div>
-    </article>`).join('');
+    </article>`;
+}
+
+// Filtra el catálogo y delega la construcción de cada tarjeta.
+function renderProducts(category = 'todos') {
+  const visibleProducts = category === 'todos'
+    ? products
+    : products.filter(product => product.category === category);
+
+  productGrid.innerHTML = visibleProducts.map(renderProductCard).join('');
 }
 
 filterButtons.forEach(button => {
